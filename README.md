@@ -21,11 +21,11 @@ const allocator = std.heap.page_allocator;
 const print = std.debug.print;
 
 pub fn main() void {
-    const buffer = try std.fs.cwd().readFileAllocOptions(
-        allocator,
+    const buffer = try std.Io.Dir.cwd().readFileAllocOptions(
+        io,
         "test-samples/rigged_simple/RiggedSimple.gltf",
-        512_000,
-        null,
+        allocator,
+        std.Io.Limit.limited(512_000),
         4,
         null
     );
@@ -61,11 +61,11 @@ Also you could easily load data from an `Accessor` with `getDataFromBufferView`:
 const gltf = Gltf.init(allocator);
 try gltf.parse(my_gltf_buf);
 
-const bin = try std.fs.cwd().readFileAllocOptions(
-    allocator,
+const bin = try std.Io.Dir.cwd().readFileAllocOptions(
+    io,
     "test-samples/rigged_simple/RiggedSimple0.bin",
-    5_000_000,
-    null,
+    allocator,
+    std.Io.Limit.limited(5_000_000),
     4,
     null
 );
